@@ -10,7 +10,18 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.georgispasov.expoonesignalliveactivitiestutorial"
+      "bundleIdentifier": "com.georgispasov.expoonesignalliveactivitiestutorial",
+      "appleTeamId": "your-apple-team-id",
+      "infoPlist": {
+        "NSSupportsLiveActivities": true, // Support for Live Activities
+        "UIBackgroundModes": ["remote-notification"] // For push notifications
+      },
+      "entitlements": {
+        "aps-environment": "development",
+        "com.apple.security.application-groups": [
+          "group.com.georgispasov.expoonesignalliveactivitiestutorial.onesignal"
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -45,6 +56,14 @@
         "expo-dev-client",
         {
           "launchMode": "most-recent"
+        }
+      ],
+      "@bacons/apple-targets",
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "development",
+          "devTeam": "your-apple-team-id"
         }
       ]
     ],

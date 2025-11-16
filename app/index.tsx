@@ -1,9 +1,41 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {Pressable, StyleSheet, Text, View} from "react-native";
+import {LogLevel, OneSignal} from "react-native-onesignal";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 
 export default function Index() {
   const { top, bottom } = useSafeAreaInsets();
+
+  useEffect(() => {
+    OneSignal.Debug.setLogLevel(LogLevel.Verbose);
+    OneSignal.initialize("your-onesignal-app-id");
+    OneSignal.Notifications.requestPermission(false);
+    OneSignal.LiveActivities.setupDefault();
+  }, []);
+
+  const startActivity = () => {
+    const activityId = "my_activity_id";
+    const attributes = { title: "Started In-App" };
+    const content = {
+      message: { en: "Live Activity started from app" },
+      intValue: 7,
+      doubleValue: 2.1,
+      boolValue: true,
+    };
+    OneSignal.LiveActivities.startDefault(activityId, attributes, content);
+  };
+
+  const updateActivity = () => {
+    const activityId = "my_activity_id";
+    const attributes = { title: "Updated In-App" };
+    const content = {
+      message: { en: "Live Activity updated from app" },
+      intValue: 12,
+      doubleValue: 3.14,
+      boolValue: false,
+    };
+    OneSignal.LiveActivities.startDefault(activityId, attributes, content);
+  };
 
   return (
     <View style={[styles.root, { paddingTop: top }]}>
@@ -25,12 +57,12 @@ export default function Index() {
       </View>
 
       <View style={[styles.bottomPanel, { paddingBottom: bottom }]}>
-        <Pressable style={styles.primaryButton}>
+        <Pressable style={styles.primaryButton} onPress={startActivity}>
           <Text style={styles.primaryButtonText}>Start Live Activity</Text>
         </Pressable>
 
-        <Pressable style={styles.secondaryButton}>
-          <Text style={styles.secondaryButtonText}>End Live Activity</Text>
+        <Pressable style={styles.secondaryButton} onPress={updateActivity}>
+          <Text style={styles.secondaryButtonText}>Update Live Activity</Text>
         </Pressable>
       </View>
     </View>
