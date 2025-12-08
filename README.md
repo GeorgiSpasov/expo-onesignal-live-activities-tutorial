@@ -14,7 +14,7 @@ Here we’ll build the Live Activity widget from the ground up: you get full con
 
 ## Apple Targets
 
-Live Activities run inside a **Widget Extension**, which is a separate iOS target. In a bare React Native app you would simply open Xcode → _File → New → Target…_ and add a Widget Extension. But in Expo, the `ios/` folder is **regenerated on every prebuild**, so manually adding widget targets is not possible.
+Live Activities run inside a **Widget Extension**, which is a separate iOS target. In a bare React Native app you would simply open Xcode → File → New → Target… and add a Widget Extension. But in Expo, the `ios/` folder is **regenerated on every prebuild**, so manually adding widget targets is not possible.
 
 To solve this, we’ll use Evan Bacon’s fantastic library [expo-apple-targets](https://github.com/EvanBacon/expo-apple-targets). It lets us define new native Apple targets that persist across Expo prebuilds. Minimum requirements are CocoaPods **1.16.2** (Ruby 3.2.0), Xcode **16**, macOS **14+ (Sequoia)** and Expo SDK **53+**.
 
@@ -239,7 +239,7 @@ useEffect(() => {
    );
    ```
 
-2. Start via OneSignal REST API.  
+2. Start via OneSignal REST API  
    This tutorial uses a simple airline boarding app example, which is why the sample payload includes fields such as airline, gate, and flight number. Feel free to adapt them to your own app.
 
    Endpoint:
@@ -300,9 +300,9 @@ useEffect(() => {
   Text(context.attributes.data["airline"]?.asString() ?? "")
                     .font(.headline)
 
-    Text(context.state.data["gate"]?.asString() ?? "")
-                      .font(.body)
-                      .bold()
+  Text(context.state.data["gate"]?.asString() ?? "")
+                    .font(.body)
+                    .bold()
   ```
 
 ## Screenshots
@@ -310,7 +310,7 @@ useEffect(() => {
 Dynamic Island  
   ![Dynamic Island](./docs//dynamic_island.png)
 
-Lock Screen
+Lock Screen   
   ![Lock Screen](./docs/lock_screen.png)
 
 ## Closing Thoughts
