@@ -24,7 +24,7 @@ This guide begins where Part 2 of the [Cross-platform Live Activity SDK setup](h
    npx create-target widget
    ```
 
-   You can delete the template files and from the index.swift file.
+   You can delete the template files and their exports in `index.swift`.
 
    ```bash
    rm -rf targets/widget/WidgetControl.swift targets/widget/widgets.swift targets/widget/AppIntent.swift
@@ -59,5 +59,6 @@ This guide begins where Part 2 of the [Cross-platform Live Activity SDK setup](h
        }
      }
    ```
+5. (Optional) Rename the targets/widget folder to targets/OneSignalWidget. This way the newly added target will have more meaningful name than just 'widget'.
 
 Continue with [Test the Live Activity](https://documentation.onesignal.com/docs/en/cross-platform-live-activity-setup#test-the-live-activity)

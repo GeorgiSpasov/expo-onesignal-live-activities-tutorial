@@ -33,6 +33,8 @@ This command:
 
 If you are using `app.config.js`, add the plugin manually. Also set your `expo.ios.appleTeamId`.
 
+(Optional) Rename the `targets/widget` folder to `targets/OneSignalWidget`. This way the newly added target will have more meaningful name than just 'widget'.
+
 ## OneSignal Live Activities
 
 1. Edit `app.json` (`app.config.js`)  
